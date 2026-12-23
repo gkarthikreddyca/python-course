@@ -1,3 +1,9 @@
+names = ["Asha", "Ravi", "Saanvi", "Arya"]
+marks = [90, 75, 88]
+print(dict(zip(names, marks)))
+for name, mark in dict(zip(names, marks)).items():
+    print(name, mark)
+
 for i in range(5):
     print(f"Round {i}")
 
@@ -51,4 +57,3 @@ while True:
     if guess == secret:
         print("correct")
         break
-    
