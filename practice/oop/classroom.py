@@ -21,6 +21,12 @@ class Classroom:
         for student in self.students:
             gradings[grade_letter(student.average())].append(student.name)
         return dict(gradings)
+    
+    def __contains__(self, name):
+        return any(student.name == name for student in self.students)
+    
+    def __len__(self):
+        return len(self.students)
 
 if __name__ == "__main__":
     room = Classroom()
@@ -29,3 +35,8 @@ if __name__ == "__main__":
     room.add(Student("Saanvi", {"math": 91, "science": 94}))
     print(room.toppers())
     print(room.by_grade())
+    print(room.students)
+    print(sorted(room.students))
+    print(max(room.students))
+    print("Asha" in room)
+    print(len(room))

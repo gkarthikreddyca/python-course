@@ -21,6 +21,17 @@ class Student:
     
     def __str__(self):
         return f"{self.name}: avg {self.average():.2f}"
+    
+    def __repr__(self):
+        return f"Student({self.name!r}, avg={self.average():.2f})"
+    
+    def __eq__(self, other):
+        if not isinstance(other, Student):
+            return NotImplemented
+        return self.name == other.name and self.marks == other.marks
+       
+    def __lt__(self, other):
+        return self.average() < other.average()
         
     
 if __name__ == "__main__":
@@ -32,6 +43,11 @@ if __name__ == "__main__":
     student2 = Student("Aarya", {"math": 85, "science": 92})
     student3 = Student("Naina", {"math": 85, "science": 92})
     print(Student.count)
+    a = Student("Asha", {"math": 90})
+    b = Student("Asha", {"math": 90})
+    print(a.__eq__("Asha"))
+    print(a == b)
+    print(a is b)
 
 
 
